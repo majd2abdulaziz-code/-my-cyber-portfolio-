@@ -58,20 +58,27 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     if (e.key === "Escape") setDrawer(false);
   });
 
-  // Dynamic Communications link updates
-  const waLink = document.getElementById("waLink");
-  const smsLink = document.getElementById("smsLink");
-  const phoneDigits = "0537292913";
-  const waPhone = "966" + phoneDigits.replace(/^0/, "");
-
-  if (waLink) {
-    const waMessage = encodeURIComponent(
-      "Hello Majd, we reviewed your cybersecurity portfolio and would like to discuss professional opportunities."
-    );
-    waLink.setAttribute("href", `https://wa.me/${waPhone}?text=${waMessage}`);
-  }
-  if (smsLink) {
-    smsLink.setAttribute("href", `sms:${phoneDigits}`);
+  // 12-24 · لا رقم جوال ولا واتساب. البريد فقط، وقبله تنبيه: للتوظيف والتعاون فقط.
+  const mailLink = document.getElementById("mailLink");
+  const gate = document.getElementById("mailGate");
+  if (mailLink && gate) {
+    const inStore = window.self !== window.top;   // مفتوح كمثال داخل متجر MAJD
+    const storeLine = gate.querySelector(".mailGateStore");
+    // عنوان الرسالة يوضح من وين جاء الشخص: المتجر / رابط السيرة الذاتية (?from=cv) / البروفايل مباشرة
+    const from = new URLSearchParams(location.search).get("from");
+    const tag = inStore ? "[من متجر MAJD] تواصل بخصوص بروفايل"
+              : (from === "cv" || from === "linkedin") ? "[من السيرة الذاتية] توظيف"
+              : "[من البروفايل] توظيف / تعاون";
+    const go = document.getElementById("mailGateGo");
+    const addr = (mailLink.getAttribute("href") || "").replace(/^mailto:/, "").split("?")[0];
+    go.setAttribute("href", `mailto:${addr}?subject=${encodeURIComponent(tag)}`);
+    if (inStore && storeLine) storeLine.hidden = false;
+    const close = () => { gate.hidden = true; mailLink.focus(); };
+    mailLink.addEventListener("click", (e) => { e.preventDefault(); gate.hidden = false; document.getElementById("mailGateGo").focus(); });
+    document.getElementById("mailGateNo").addEventListener("click", close);
+    document.getElementById("mailGateGo").addEventListener("click", () => { gate.hidden = true; });
+    gate.addEventListener("click", (e) => { if (e.target === gate) close(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !gate.hidden) close(); });
   }
 
   // اللغة الافتراضية عند التشغيل: العربية
