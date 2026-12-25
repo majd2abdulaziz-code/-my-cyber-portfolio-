@@ -394,3 +394,14 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
 
   lb.addEventListener("close", () => { lbImg.removeAttribute("src"); });
 })();
+
+// زر رجوع للمتجر لما يكون البروفايل مفتوح كمثال داخل متجر MAJD
+(function(){
+  if (window.self === window.top) return;
+  var a = document.createElement("a");
+  a.href = "https://majdagency.com/#examples";
+  a.target = "_top";
+  a.textContent = "رجوع للمتجر ✕";
+  a.style.cssText = "position:fixed;top:12px;left:12px;z-index:99999;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#F3DA98,#B98A40);color:#1b1206;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)";
+  document.body.appendChild(a);
+})();
