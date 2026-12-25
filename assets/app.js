@@ -1,6 +1,7 @@
 /* Portfolio scripts — no inline JS so the Content-Security-Policy can forbid it. */
 // Clickjacking defence: GitHub Pages cannot send frame-ancestors, so refuse to run inside a frame.
-if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
+var _inMajd=(function(){try{var a=location.ancestorOrigins;if(a&&a.length)return a[0]==='https://majdagency.com';return /^https:\/\/majdagency\.com\//.test(document.referrer);}catch(e){return false;}})();
+if (window.top !== window.self && !_inMajd) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
 
   (function () {
   const root = document.documentElement;
@@ -395,13 +396,3 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
   lb.addEventListener("close", () => { lbImg.removeAttribute("src"); });
 })();
 
-// زر رجوع للمتجر لما يكون البروفايل مفتوح كمثال داخل متجر MAJD
-(function(){
-  if (window.self === window.top) return;
-  var a = document.createElement("a");
-  a.href = "https://majdagency.com/#examples";
-  a.target = "_top";
-  a.textContent = "رجوع للمتجر ✕";
-  a.style.cssText = "position:fixed;top:12px;left:12px;z-index:99999;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#F3DA98,#B98A40);color:#1b1206;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)";
-  document.body.appendChild(a);
-})();
